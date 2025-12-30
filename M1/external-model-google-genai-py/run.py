@@ -1,5 +1,6 @@
 from google import genai
 from google.genai import types
+from google.genai.local_tokenizer import LocalTokenizer
 import os 
 
 from dotenv import load_dotenv
@@ -32,13 +33,20 @@ conversation_history = [
     ),
 ]
 
-response = client.models.generate_content(
-    model=model,
-    contents=conversation_history,
-    config=types.GenerateContentConfig(
-        system_instruction=system_role,
-        thinking_config=types.ThinkingConfig(thinking_budget=0) # Disables thinking
-    ),
-)
+#response = client.models.generate_content(
+#    model=model,
+#    contents=conversation_history,
+#    config=types.GenerateContentConfig(
+#        system_instruction=system_role,
+#        thinking_config=types.ThinkingConfig(thinking_budget=0) # Disables thinking
+#    ),
+#)
 
-print(response.text)
+#print(response.text)
+
+tokenizer = LocalTokenizer(model_name='gemini-2.5-flash')
+result = tokenizer.compute_tokens(conversation_history)
+result_2 = tokenizer.count_tokens(conversation_history)
+print(result)
+print("\n____")
+print(result_2)
