@@ -1,0 +1,158 @@
+{
+  "Pan Tadeusz, Księga 1": {
+    "bielik-v1-tokenizer": {
+      "token_count": 20481,
+      "error": null,
+      "time_seconds": 0.016376733779907227
+    },
+    "bielik-v2-tokenizer": {
+      "token_count": 20480,
+      "error": null,
+      "time_seconds": 0.018642663955688477
+    },
+    "bielik-v3-tokenizer": {
+      "token_count": 13177,
+      "error": null,
+      "time_seconds": 0.01905035972595215
+    },
+    "latarnik_tokenizer": {
+      "token_count": 10045,
+      "error": null,
+      "time_seconds": 0.01601266860961914
+    },
+    "tokenizer-all": {
+      "token_count": 10208,
+      "error": null,
+      "time_seconds": 0.01498270034790039
+    },
+    "tokenizer-all64": {
+      "token_count": 9434,
+      "error": null,
+      "time_seconds": 0.015383481979370117
+    },
+    "tokenizer-gpt-oss-20b": {
+      "token_count": 16257,
+      "error": null,
+      "time_seconds": 0.024683237075805664
+    },
+    "tokenizer-nkjp": {
+      "token_count": 11066,
+      "error": null,
+      "time_seconds": 0.014232397079467773
+    },
+    "tokenizer-pan-tadeusz": {
+      "token_count": 9985,
+      "error": null,
+      "time_seconds": 0.013123750686645508
+    },
+    "tokenizer-wolnelektury": {
+      "token_count": 10045,
+      "error": null,
+      "time_seconds": 0.022826433181762695
+    }
+  },
+  "The Pickwick Papers": {
+    "bielik-v1-tokenizer": {
+      "token_count": 503669,
+      "error": null,
+      "time_seconds": 1.191817283630371
+    },
+    "bielik-v2-tokenizer": {
+      "token_count": 503668,
+      "error": null,
+      "time_seconds": 1.1267168521881104
+    },
+    "bielik-v3-tokenizer": {
+      "token_count": 729254,
+      "error": null,
+      "time_seconds": 1.076096534729004
+    },
+    "latarnik_tokenizer": {
+      "token_count": 824016,
+      "error": null,
+      "time_seconds": 0.6141881942749023
+    },
+    "tokenizer-all": {
+      "token_count": 746299,
+      "error": null,
+      "time_seconds": 0.6145272254943848
+    },
+    "tokenizer-all64": {
+      "token_count": 698684,
+      "error": null,
+      "time_seconds": 0.6012091636657715
+    },
+    "tokenizer-gpt-oss-20b": {
+      "token_count": 441645,
+      "error": null,
+      "time_seconds": 0.8066549301147461
+    },
+    "tokenizer-nkjp": {
+      "token_count": 725407,
+      "error": null,
+      "time_seconds": 0.596106767654419
+    },
+    "tokenizer-pan-tadeusz": {
+      "token_count": 926941,
+      "error": null,
+      "time_seconds": 0.649803638458252
+    },
+    "tokenizer-wolnelektury": {
+      "token_count": 824016,
+      "error": null,
+      "time_seconds": 0.6402664184570312
+    }
+  },
+  "Fryderyk Chopin": {
+    "bielik-v1-tokenizer": {
+      "token_count": 25611,
+      "error": null,
+      "time_seconds": 0.024451017379760742
+    },
+    "bielik-v2-tokenizer": {
+      "token_count": 25610,
+      "error": null,
+      "time_seconds": 0.025218725204467773
+    },
+    "bielik-v3-tokenizer": {
+      "token_count": 16338,
+      "error": null,
+      "time_seconds": 0.022933244705200195
+    },
+    "latarnik_tokenizer": {
+      "token_count": 16917,
+      "error": null,
+      "time_seconds": 0.019071340560913086
+    },
+    "tokenizer-all": {
+      "token_count": 14722,
+      "error": null,
+      "time_seconds": 0.01848149299621582
+    },
+    "tokenizer-all64": {
+      "token_count": 13313,
+      "error": null,
+      "time_seconds": 0.01759481430053711
+    },
+    "tokenizer-gpt-oss-20b": {
+      "token_count": 20152,
+      "error": null,
+      "time_seconds": 0.030417203903198242
+    },
+    "tokenizer-nkjp": {
+      "token_count": 14100,
+      "error": null,
+      "time_seconds": 0.01828932762145996
+    },
+    "tokenizer-pan-tadeusz": {
+      "token_count": 20337,
+      "error": null,
+      "time_seconds": 0.018811464309692383
+    },
+    "tokenizer-wolnelektury": {
+      "token_count": 16917,
+      "error": null,
+      "time_seconds": 0.019476652145385742
+    }
+  }
+}

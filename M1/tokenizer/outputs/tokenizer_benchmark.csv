@@ -1,0 +1,31 @@
+File,Tokenizer,Token Count,Error,Time (seconds)
+"Pan Tadeusz, Księga 1",bielik-v1-tokenizer,20481,,0.0164
+"Pan Tadeusz, Księga 1",bielik-v2-tokenizer,20480,,0.0186
+"Pan Tadeusz, Księga 1",bielik-v3-tokenizer,13177,,0.0191
+"Pan Tadeusz, Księga 1",latarnik_tokenizer,10045,,0.0160
+"Pan Tadeusz, Księga 1",tokenizer-all,10208,,0.0150
+"Pan Tadeusz, Księga 1",tokenizer-all64,9434,,0.0154
+"Pan Tadeusz, Księga 1",tokenizer-gpt-oss-20b,16257,,0.0247
+"Pan Tadeusz, Księga 1",tokenizer-nkjp,11066,,0.0142
+"Pan Tadeusz, Księga 1",tokenizer-pan-tadeusz,9985,,0.0131
+"Pan Tadeusz, Księga 1",tokenizer-wolnelektury,10045,,0.0228
+The Pickwick Papers,bielik-v1-tokenizer,503669,,1.1918
+The Pickwick Papers,bielik-v2-tokenizer,503668,,1.1267
+The Pickwick Papers,bielik-v3-tokenizer,729254,,1.0761
+The Pickwick Papers,latarnik_tokenizer,824016,,0.6142
+The Pickwick Papers,tokenizer-all,746299,,0.6145
+The Pickwick Papers,tokenizer-all64,698684,,0.6012
+The Pickwick Papers,tokenizer-gpt-oss-20b,441645,,0.8067
+The Pickwick Papers,tokenizer-nkjp,725407,,0.5961
+The Pickwick Papers,tokenizer-pan-tadeusz,926941,,0.6498
+The Pickwick Papers,tokenizer-wolnelektury,824016,,0.6403
+Fryderyk Chopin,bielik-v1-tokenizer,25611,,0.0245
+Fryderyk Chopin,bielik-v2-tokenizer,25610,,0.0252
+Fryderyk Chopin,bielik-v3-tokenizer,16338,,0.0229
+Fryderyk Chopin,latarnik_tokenizer,16917,,0.0191
+Fryderyk Chopin,tokenizer-all,14722,,0.0185
+Fryderyk Chopin,tokenizer-all64,13313,,0.0176
+Fryderyk Chopin,tokenizer-gpt-oss-20b,20152,,0.0304
+Fryderyk Chopin,tokenizer-nkjp,14100,,0.0183
+Fryderyk Chopin,tokenizer-pan-tadeusz,20337,,0.0188
+Fryderyk Chopin,tokenizer-wolnelektury,16917,,0.0195
