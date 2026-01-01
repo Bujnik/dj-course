@@ -1,0 +1,19 @@
+{
+  "tokenizer": "tokenizer-all64",
+  "corpus_paths": [
+    "../korpus-mini/the-pickwick-papers-gutenberg.txt"
+  ],
+  "hyperparams": {
+    "vector_size": 10,
+    "window": 6,
+    "min_count": 2,
+    "epochs": 200,
+    "workers": 4,
+    "seed": 42,
+    "sample": 0.01,
+    "max_tokens": 10000
+  },
+  "vocab_size": 763,
+  "embedding_dim": 10,
+  "num_vectors": 763
+}

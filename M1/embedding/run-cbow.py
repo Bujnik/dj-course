@@ -1,3 +1,13 @@
+"""
+Backward-compatible CBOW training script.
+
+This script maintains the original behavior but now uses the new cbow_lib functions.
+For new projects, consider using train_cbow.py instead.
+
+Usage:
+    python run-cbow.py
+"""
+
 import numpy as np
 import json
 import logging
@@ -7,6 +17,7 @@ import os
 import glob
 # import z corpora (zakładam, że jest to plik pomocniczy)
 from corpora import CORPORA_FILES # type: ignore 
+from cbow_lib import load_tokenizer, load_corpora, tokenize_to_tokens, train_cbow
 
 # Ustawienie logowania dla gensim
 logging.basicConfig(format='%(asctime)s : %(levelname)s : %(message)s', level=logging.INFO)
@@ -35,54 +46,36 @@ SG_MODE = 0 # 0 dla CBOW, 1 dla Skip-gram
 
 try:
     print(f"Ładowanie tokenizera z pliku: {TOKENIZER_FILE}")
-    tokenizer = Tokenizer.from_file(TOKENIZER_FILE)
+    tokenizer = load_tokenizer(TOKENIZER_FILE)
 except FileNotFoundError:
     print(f"BŁĄD: Nie znaleziono pliku '{TOKENIZER_FILE}'. Upewnij się, że plik istnieje.")
     raise
 
 # loading r& aggregating aw sentences from files
 def aggregate_raw_sentences(files):
-    raw_sentences = []
-    print("Wczytywanie tekstu z plików...")
-    print(f"Liczba plików do wczytania: {len(files)}")
-    for file in files:
-        try:
-            with open(file, 'r', encoding='utf-8') as f:
-                lines = [line.strip() for line in f if line.strip()]
-                raw_sentences.extend(lines)
-        except FileNotFoundError:
-            print(f"OSTRZEŻENIE: Nie znaleziono pliku '{file}'. Pomijam.")
-            continue
-
-    if not raw_sentences:
-        print("BŁĄD: Pliki wejściowe są puste lub nie zostały wczytane.")
-        exit()
-    return raw_sentences
+    """Legacy function - now uses cbow_lib.load_corpora internally."""
+    corpus_paths = [str(f) for f in files]
+    return load_corpora(corpus_paths)
 
 raw_sentences = aggregate_raw_sentences(files)
 
 # Tokenizacja całej partii zdań przy użyciu tokenizera BPE
 print(f"Tokenizacja {len(raw_sentences)} zdań...")
-encodings = tokenizer.encode_batch(raw_sentences)
-
-# Konwersja obiektów Encoding na listę list stringów (tokenów)
-tokenized_sentences = [
-    encoding.tokens for encoding in encodings
-]
+tokenized_sentences = tokenize_to_tokens(tokenizer, raw_sentences)
 print(f"Przygotowano {len(tokenized_sentences)} sekwencji do treningu.")
 
 # --- ETAP 2: Trening Word2Vec (CBOW) ---
 
 print("\n--- Rozpoczynanie Treningu Word2Vec (CBOW) ---")
-model = Word2Vec(
-    sentences=tokenized_sentences,
+model = train_cbow(
+    tokenized_sentences,
     vector_size=VECTOR_LENGTH,
     window=WINDOW_SIZE,
     min_count=MIN_COUNT,
     workers=WORKERS,
-    sg=SG_MODE,  # 0: CBOW
     epochs=EPOCHS,
     sample=SAMPLE_RATE,
+    seed=42
 )
 print("Trening zakończony pomyślnie.")
 
@@ -109,49 +102,22 @@ model.save(OUTPUT_MODEL_FILE)
 print(f"Pełny model Word2Vec zapisany jako: '{OUTPUT_MODEL_FILE}'.")
 
 # --- DODANA FUNKCJA: OBLICZANIE WEKTORA DLA CAŁEGO SŁOWA ---
+# Now uses cbow_lib functions internally
+
+from cbow_lib import get_word_vector, most_similar
 
 def get_word_vector_and_similar(word: str, tokenizer: Tokenizer, model: Word2Vec, topn: int = 20):
-    # Tokenizacja słowa na tokeny podwyrazowe
-    # Używamy .encode(), aby otoczyć słowo spacjami, co imituje kontekst w zdaniu
-    # Ważne: tokenizator BPE/SentencePiece musi widzieć spację, by dodać prefiks '_'
-    encoding = tokenizer.encode(" " + word + " ") 
-    word_tokens = [t.strip() for t in encoding.tokens if t.strip()] # Usuń puste tokeny
+    """
+    Legacy function - now uses cbow_lib.get_word_vector and most_similar internally.
+    """
+    word_vector = get_word_vector(tokenizer, model, word)
     
-    # Usuwamy tokeny początku/końca sekwencji, jeśli zostały dodane przez tokenizator
-    if word_tokens and word_tokens[0] in ['[CLS]', '<s>', '<s>', 'Ġ']:
-        word_tokens = word_tokens[1:]
-    if word_tokens and word_tokens[-1] in ['[SEP]', '</s>', '</s>']:
-        word_tokens = word_tokens[:-1]
-
-    valid_vectors = []
-    missing_tokens = []
-    
-    # 1. Zbieranie wektorów dla każdego tokenu
-    for token in word_tokens:
-        if token in model.wv:
-            # Użycie tokenu ze spacją (np. '_ryż') lub bez (np. 'szlach')
-            valid_vectors.append(model.wv[token])
-        else:
-            # W tym miejscu token może być zbyt rzadki i pominięty przez MIN_COUNT
-            missing_tokens.append(token)
-
-    if not valid_vectors:
-        # Kod do obsługi, gdy żaden token nie ma wektora
-        if missing_tokens:
-            print(f"BŁĄD: Żaden z tokenów składowych ('{word_tokens}') nie znajduje się w słowniku (MIN_COUNT={MIN_COUNT}).")
-        else:
-            print(f"BŁĄD: Słowo '{word}' nie zostało przetworzone na wektory (sprawdź tokenizację).")
+    if word_vector is None:
+        print(f"BŁĄD: Słowo '{word}' nie zostało przetworzone na wektory (sprawdź tokenizację).")
         return None, None
-
-    # 2. Uśrednianie wektorów
-    # Wektor dla całego słowa to średnia wektorów jego tokenów składowych
-    word_vector = np.mean(valid_vectors, axis=0)
-
-    # 3. Znalezienie najbardziej podobnych tokenów
-    similar_words = model.wv.most_similar(
-        positive=[word_vector],
-        topn=topn
-    )
+    
+    # Find most similar tokens
+    similar_words = most_similar(model, tokenizer, word, topk=topn, exclude_self=False)
     
     return word_vector, similar_words
 

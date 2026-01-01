@@ -175,7 +175,7 @@ Zmiana których parametrów najbardziej wydłuża trening?
 Przykładowy output (całkiem sensowny):
 ```
 Zdanie do wnioskowania: "Jestem głodny i bardzo chętnie zjadłbym coś."
- najbardziej podobnych zdań z korpusu:
+5 najbardziej podobnych zdań z korpusu:
   - Sim: 0.6533 | Zdanie: Po chwili otworzył je. Rzędzian siedział ciągle pod oknem.
   - Sim: 0.6525 | Zdanie: – ja też nie jem
   - Sim: 0.6487 | Zdanie: — Nie bój się waćpanna, nie zjem cię!

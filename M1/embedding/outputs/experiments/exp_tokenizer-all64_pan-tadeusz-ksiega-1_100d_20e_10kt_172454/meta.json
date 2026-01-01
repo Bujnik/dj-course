@@ -1,0 +1,19 @@
+{
+  "tokenizer": "tokenizer-all64",
+  "corpus_paths": [
+    "../korpus-wolnelektury/pan-tadeusz-ksiega-1.txt"
+  ],
+  "hyperparams": {
+    "vector_size": 100,
+    "window": 6,
+    "min_count": 2,
+    "epochs": 20,
+    "workers": 4,
+    "seed": 42,
+    "sample": 0.01,
+    "max_tokens": 10000
+  },
+  "vocab_size": 1089,
+  "embedding_dim": 100,
+  "num_vectors": 1089
+}

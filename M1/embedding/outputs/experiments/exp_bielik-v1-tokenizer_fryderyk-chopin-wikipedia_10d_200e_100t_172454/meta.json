@@ -1,0 +1,19 @@
+{
+  "tokenizer": "bielik-v1-tokenizer",
+  "corpus_paths": [
+    "../korpus-mini/fryderyk-chopin-wikipedia.txt"
+  ],
+  "hyperparams": {
+    "vector_size": 10,
+    "window": 6,
+    "min_count": 2,
+    "epochs": 200,
+    "workers": 4,
+    "seed": 42,
+    "sample": 0.01,
+    "max_tokens": 100
+  },
+  "vocab_size": 16,
+  "embedding_dim": 10,
+  "num_vectors": 16
+}
